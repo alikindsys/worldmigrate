@@ -917,6 +917,7 @@ dependencies = [
  "mca",
  "serde",
  "serde_json",
+ "uuid",
  "uuid-mc",
 ]
 
