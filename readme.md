@@ -26,7 +26,7 @@ Arguments:
 Examples
 ---
 
-Migrating player data from an offline username to its Mojang account equivalent:
+Migrating player data from an offline username to its Mojang account equivalent:  
 `worldmigrate --from-offline alikindsys --to-mojang alikindsys .`
 
 
@@ -39,10 +39,10 @@ Given the file `mapping.json`:
 }
 ```
 
-Migrating multiple player data files using a UUID mapping file:
+Migrating multiple player data files using a UUID mapping file:  
 `worldmigrate -f mapping.json .`
 
-Migrating multiple player data files using a UUID mapping file, overwriting in place:
+Migrating multiple player data files using a UUID mapping file, overwriting in place:  
 `worldmigrate -f mapping.json . --in-place`
 
 ### Notice: *It is not recommended to use `--in-place` unless you know what you're doing, as this could risk data corruption if you were to input mistyped (but valid) uuids.*
