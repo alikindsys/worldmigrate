@@ -1,4 +1,9 @@
+use thiserror::Error;
 use uuid::Uuid;
+
+pub mod level;
+pub mod nbt;
+pub mod player;
 
 // Modern UUID representation.
 // As I don't currently plan to support legacy versions this will do.
@@ -29,4 +34,22 @@ impl From<Uuid> for MojUuidRepr {
         }
         MojUuidRepr(varints)
     }
+}
+
+#[derive(Clone, Copy)]
+pub struct MigrateOpts {
+    pub old: Uuid,
+    pub new: Uuid,
+    pub overwrite: bool,
+    pub in_place: bool,
+}
+
+#[derive(Error, Debug)]
+pub enum MigrationErr {
+    /// When the new uuid exits and it was skipped since overwrite was not set.
+    #[error("Not overwriting existing files. Skipping.")]
+    NoOverwrite,
+    /// When the old uuid doesn't exist.
+    #[error("Source UUID was not found.")]
+    OldUuidNotFound,
 }
