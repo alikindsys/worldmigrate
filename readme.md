@@ -1,25 +1,23 @@
-An utility for migrating a minecraft's player data across uuids.
+An utility for migrating a minecraft's player data across uuids
 
 ```
-Usage:
-  worldmigrate [OPTIONS] [PATH]
-
-Options:
-  -i, --input <UUID>          Specify the input UUID directly.
-  -o, --output <UUID>         Specify the output UUID directly.
-
-      --from-offline <NAME>   Resolve input UUID from an offline account username.
-      --from-mojang <NAME>    Resolve input UUID from a Mojang account username.
-      --to-offline <NAME>     Resolve output UUID to an offline account username.
-      --to-mojang <NAME>      Resolve output UUID to a Mojang account username.
-
-  -f, --file <FILE>           Provide a JSON file with UUID mappings.
-  -r, --reverse               Reverse the mapping from the file (only useful with --in-place).
-      --overwrite             Overwrite existing UUIDs with new data instead of skipping (default: false).
-      --in-place              Modify files directly in place (default: false).
+Usage: worldmigrate [OPTIONS] <LEVEL_PATH>
 
 Arguments:
-  PATH                        Path to the world directory.
+  <LEVEL_PATH>  Path to the world folder
+
+Options:
+  -i, --input <INPUT>                Specify the input UUID directly
+  -o, --output <OUTPUT>              Specify the output UUID directly
+      --from-mojang <FROM_MOJANG>    Resolve input UUID from a Mojang account username
+      --from-offline <FROM_OFFLINE>  Resolve input UUID from an offline account username
+      --to-mojang <TO_MOJANG>        Resolve output UUID to a Mojang account username
+      --to-offline <TO_OFFLINE>      Resolve output UUID to an offline account username
+      --in-place                     Modify files directly in place
+      --overwrite                    Overwrite existing UUIDs with new data instead of skipping
+  -r, --reverse                      Reverse the mapping from the file (only useful with --in-place)
+  -f, --file <FILE>                  Provide a JSON file with UUID mappings
+  -h, --help                         Print help
 
 ```
 
